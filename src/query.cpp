@@ -175,7 +175,10 @@ void ann_query(AnnQueryParams &params, long int &query_time) {
             queryknn_results[i][j] = candidate_idx[candidate_sort_idx[j]];
         }
 
-        fill(collision_count.begin(), collision_count.end(), 0);
+        #pragma omp parallel for num_threads(number_of_threads) schedule(static)
+        for (long int point = 0; point < dataset_size; ++point) {
+            collision_count[point] = 0;
+        }
 
         ++pd_query;
     }
